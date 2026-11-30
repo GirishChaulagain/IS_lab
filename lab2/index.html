@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 2 — Rail Fence cipher with two rows</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="./lab2.js" defer></script>
+</head>
+<body>
+  <nav><a href="../">← Back to lab index</a></nav>
+
+  <main>
+    <h1>Lab 2 — Rail Fence cipher with two rows</h1>
+
+    <section>
+      <h2>Assignment</h2>
+      <p>
+        Implement the Rail Fence cipher using exactly two rows. The text is
+        written in a zigzag across the two rows and then read row by row to
+        produce the ciphertext.
+      </p>
+    </section>
+
+    <section>
+      <h2>Objective and theory</h2>
+      <p>
+        With two rows, the zigzag alternates between the top row and the bottom
+        row for every character. The first character goes to the top row, the
+        second to the bottom row, the third to the top row, and so on.
+      </p>
+      <p>
+        Reading the top row followed by the bottom row gives the ciphertext. To
+        decrypt, the ciphertext is split back into two rows of the correct
+        lengths and the characters are interleaved in the original order.
+      </p>
+    </section>
+
+    <section>
+      <h2>Algorithm</h2>
+      <ol>
+        <li>Encrypt: place characters at even indexes in the top row and odd indexes in the bottom row.</li>
+        <li>Concatenate the top row and the bottom row.</li>
+        <li>Decrypt: compute the top row length as <code>ceil(length / 2)</code>.</li>
+        <li>Split the ciphertext into the top row and the remaining bottom row.</li>
+        <li>Interleave the rows to rebuild the plaintext.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Implementation</h2>
+      <p class="muted">
+        The code below is read directly from the running implementation in
+        <code>lab2.js</code>.
+      </p>
+      <pre><code id="lab2-source">Loading source…</code></pre>
+    </section>
+
+    <section>
+      <h2>Example output</h2>
+      <p>
+        With plaintext <code>HELLOWORLD</code>, the top row is
+        <code>HLOOL</code> and the bottom row is <code>ELWRD</code>, giving the
+        ciphertext <code>HLOOLELWRD</code>. Decrypting it restores
+        <code>HELLOWORLD</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Interactive demonstration</h2>
+
+      <form id="lab2-demo">
+        <div>
+          <label for="lab2-input">Plaintext or ciphertext</label>
+          <textarea id="lab2-input" name="lab2-input" rows="4">HELLOWORLD</textarea>
+        </div>
+
+        <fieldset>
+          <legend>Mode</legend>
+          <label><input type="radio" name="lab2-mode" value="encrypt" checked> Encrypt</label>
+          <label><input type="radio" name="lab2-mode" value="decrypt"> Decrypt</label>
+        </fieldset>
+
+        <p>
+          <button type="button" id="lab2-run">Run cipher</button>
+        </p>
+      </form>
+
+      <h3>Output</h3>
+      <div class="output" id="lab2-output" role="status" aria-live="polite"></div>
+
+      <h3>Round-trip check</h3>
+      <div class="output" id="lab2-roundtrip" role="status" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>
+        The two-row Rail Fence cipher is a transposition cipher: it rearranges
+        characters without changing them. Encryption and decryption are inverse
+        operations, so a round trip returns the original message, as confirmed
+        above.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../">Back to lab index</a></p>
+  </footer>
+</body>
+</html>

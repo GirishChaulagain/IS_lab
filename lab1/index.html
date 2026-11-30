@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 1 — Caesar cipher using bitwise operations</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="./lab1.js" defer></script>
+</head>
+<body>
+  <nav><a href="../">← Back to lab index</a></nav>
+
+  <main>
+    <h1>Lab 1 — Caesar cipher using bitwise operations</h1>
+
+    <section>
+      <h2>Assignment</h2>
+      <p>
+        Implement a Caesar cipher whose key is supplied as an eight-bit binary
+        value. The eight bits are combined with bitwise operations to form a
+        decimal shift, which is then used to encrypt and decrypt text.
+      </p>
+    </section>
+
+    <section>
+      <h2>Objective and theory</h2>
+      <p>
+        The Caesar cipher replaces each letter with the letter a fixed number of
+        positions further along the alphabet. Letters wrap around, so shifting
+        <code>Z</code> by one gives <code>A</code>. Non-letter characters are left
+        unchanged.
+      </p>
+      <p>
+        In this lab the shift is not typed as a decimal number. Instead, each of
+        the eight key bits is toggled individually. A set bit contributes its
+        place value (<code>128</code>, <code>64</code>, …, <code>1</code>), and the
+        contributions are combined with bitwise OR to produce the decimal key.
+      </p>
+    </section>
+
+    <section>
+      <h2>Algorithm</h2>
+      <ol>
+        <li>Read the eight key bits and build the decimal key with <code>key |= 1 &lt;&lt; position</code>.</li>
+        <li>Reduce the key to a letter shift with <code>key % 26</code>.</li>
+        <li>For each letter, convert it to a 0–25 alphabet index.</li>
+        <li>Encrypt with <code>(index + shift) % 26</code>; decrypt with <code>(index - shift + 26) % 26</code>.</li>
+        <li>Convert the index back to a letter and leave other characters untouched.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Implementation</h2>
+      <p class="muted">
+        The code below is read directly from the running implementation in
+        <code>lab1.js</code>.
+      </p>
+      <pre><code id="lab1-source">Loading source…</code></pre>
+    </section>
+
+    <section>
+      <h2>Example output</h2>
+      <p>
+        With plaintext <code>Hello, World!</code> and key <code>00000011</code>
+        (decimal <code>3</code>), encryption produces <code>Khoor, Zruog!</code>
+        and decryption restores the original text.
+      </p>
+    </section>
+
+    <section>
+      <h2>Interactive demonstration</h2>
+
+      <form id="lab1-demo">
+        <div>
+          <label for="lab1-input">Plaintext or ciphertext</label>
+          <textarea id="lab1-input" name="lab1-input" rows="4">Hello, World!</textarea>
+        </div>
+
+        <fieldset>
+          <legend>Mode</legend>
+          <label><input type="radio" name="lab1-mode" value="encrypt" checked> Encrypt</label>
+          <label><input type="radio" name="lab1-mode" value="decrypt"> Decrypt</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Key bits (most significant bit first)</legend>
+          <div class="bit-controls">
+            <label><input type="checkbox" name="lab1-bit" value="7"> bit 7 (128)</label>
+            <label><input type="checkbox" name="lab1-bit" value="6"> bit 6 (64)</label>
+            <label><input type="checkbox" name="lab1-bit" value="5"> bit 5 (32)</label>
+            <label><input type="checkbox" name="lab1-bit" value="4"> bit 4 (16)</label>
+            <label><input type="checkbox" name="lab1-bit" value="3"> bit 3 (8)</label>
+            <label><input type="checkbox" name="lab1-bit" value="2"> bit 2 (4)</label>
+            <label><input type="checkbox" name="lab1-bit" value="1" checked> bit 1 (2)</label>
+            <label><input type="checkbox" name="lab1-bit" value="0" checked> bit 0 (1)</label>
+          </div>
+          <p class="key-summary" id="lab1-key-summary">Binary: 00000011 &nbsp; Decimal: 3</p>
+        </fieldset>
+
+        <p>
+          <button type="button" id="lab1-run">Run cipher</button>
+        </p>
+      </form>
+
+      <h3>Output</h3>
+      <div class="output" id="lab1-output" role="status" aria-live="polite"></div>
+
+      <h3>Round-trip check</h3>
+      <div class="output" id="lab1-roundtrip" role="status" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>
+        The eight toggles form a binary key, and the same key both encrypts and
+        decrypts: applying the shift twice in opposite directions returns the
+        original message. The round-trip check above confirms this for the
+        current input.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../">Back to lab index</a></p>
+  </footer>
+</body>
+</html>
